@@ -457,12 +457,12 @@ export default function ResourceDetailClient() {
 
   if (loading) {
     return (
-      <div className="min-h-screen heal-bg-primary">
-        <div className="heal-card shadow-sm border-b" style={{borderColor: 'var(--heal-beige)'}}>
+      <div className="min-h-screen bg-gray-50">
+        <div className="bg-white shadow-sm border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 py-4">
             <div className="flex items-center space-x-4">
               <Link href="/resources" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <ArrowLeft className="h-5 w-5 heal-text-secondary" />
+                <ArrowLeft className="h-5 w-5 text-gray-600" />
               </Link>
               <div className="flex items-center space-x-2">
                 <BookOpen className="h-6 w-6 heal-text-accent" />
@@ -486,12 +486,12 @@ export default function ResourceDetailClient() {
 
   if (error || !resource) {
     return (
-      <div className="min-h-screen heal-bg-primary">
-        <div className="heal-card shadow-sm border-b" style={{borderColor: 'var(--heal-beige)'}}>
+      <div className="min-h-screen bg-gray-50">
+        <div className="bg-white shadow-sm border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 py-4">
             <div className="flex items-center space-x-4">
               <Link href="/resources" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <ArrowLeft className="h-5 w-5 heal-text-secondary" />
+                <ArrowLeft className="h-5 w-5 text-gray-600" />
               </Link>
               <div className="flex items-center space-x-2">
                 <BookOpen className="h-6 w-6 heal-text-accent" />
@@ -526,13 +526,13 @@ export default function ResourceDetailClient() {
   const website = extractWebsite(resource.content);
 
   return (
-    <div className="min-h-screen heal-bg-primary">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="heal-card shadow-sm border-b" style={{borderColor: 'var(--heal-beige)'}}>
+      <div className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center space-x-4">
             <Link href="/resources" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              <ArrowLeft className="h-5 w-5 heal-text-secondary" />
+              <ArrowLeft className="h-5 w-5 text-gray-600" />
             </Link>
             <div className="flex items-center space-x-2">
               <IconComponent className="h-6 w-6 heal-text-accent" />
@@ -552,7 +552,7 @@ export default function ResourceDetailClient() {
               <h2 className="text-2xl font-bold heal-text-primary mb-2 font-acme">{tr(resource.title, RESOURCES_SW[resource.id]?.title)}</h2>
               <p className="heal-text-secondary mb-4">{tr(resource.description, RESOURCES_SW[resource.id]?.description)}</p>
               
-              <div className="flex items-center space-x-6 text-sm heal-text-secondary">
+              <div className="flex items-center space-x-6 text-sm text-gray-500">
                 {resource.duration_minutes > 0 && (
                   <div className="flex items-center space-x-1">
                     <Clock className="h-4 w-4" />

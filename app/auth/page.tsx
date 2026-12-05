@@ -3,14 +3,41 @@
 import { useLang } from '@/lib/i18n';
 import { useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+import { 
+  Heart, 
+  Eye, 
+  EyeOff, 
+  Mail, 
+  Lock, 
+  User, 
+  ArrowLeft,
+  Shield,
+  Loader2
+} from 'lucide-react';
+import Link from 'next/link';
+import { useAuth } from '@/hooks/use-auth';
 
 function AuthRedirect() {
   const { tr } = useLang();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { login, register, isAuthenticated, isLoading: authLoading } = useAuth();
+  
+  const [mode, setMode] = useState(searchParams.get('mode') === 'signup' ? 'signup' : 'signin');
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    agreeToTerms: false,
+    agreeToPrivacy: false
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
-  // Redirect to the appropriate new route based on mode parameter
+  // Redirect if already authenticated
   useEffect(() => {
     // Keep next/email so the person lands back where they started.
     const rest = new URLSearchParams(searchParams.toString());

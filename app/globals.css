@@ -92,7 +92,7 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-family: var(--font-inter), 'Inter', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
   
   /* Typography: Acme for headings (and, via .font-acme, navigation and
@@ -125,45 +125,18 @@
 }
 
 @layer components {
-  /* Background Patterns */
-  .heal-bg-primary {
-    background-color: var(--heal-cream);
-  }
-  
-  .heal-bg-decorative {
-    background-color: var(--heal-cream);
-    position: relative;
-  }
-  
   .heal-gradient {
-    background: linear-gradient(135deg, var(--heal-dark-teal) 0%, var(--heal-sage) 100%);
+    background: linear-gradient(135deg, hsl(var(--heal-primary)) 0%, hsl(var(--heal-secondary)) 100%);
   }
   
   .heal-glow {
-    box-shadow: 0 0 20px rgba(11, 60, 73, 0.3);
+    box-shadow: 0 0 20px hsla(var(--heal-primary), 0.3);
   }
   
-  /* Card Components */
   .heal-card {
      @apply bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl shadow-lg;
   }
   
-  .heal-card-sage {
-    background-color: var(--heal-sage);
-    @apply rounded-3xl shadow-lg;
-  }
-  
-  .heal-card-beige {
-    background-color: var(--heal-beige);
-    @apply bg-opacity-40 rounded-3xl;
-  }
-  
-  .heal-card-light {
-    background-color: var(--heal-light-gray);
-    @apply rounded-2xl shadow-md;
-  }
-  
-  /* Button Components */
   .heal-button {
     @apply bg-gradient-to-r from-[#2C4A4E] to-[#2C4A4E] hover:opacity-90 text-white font-medium py-2 px-4 sm:py-3 sm:px-6 rounded-lg transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl text-sm sm:text-base;
     @apply border border-current font-medium transition-all duration-200 hover:scale-105 active:scale-95;
@@ -172,65 +145,10 @@
     border-color: var(--heal-sage);
   }
   
-  .heal-button:hover {
-    background-color: var(--heal-dark-teal);
-    color: var(--heal-off-white);
-  }
-  
-  .heal-button-primary {
-    background-color: var(--heal-dark-teal);
-    color: var(--heal-cream);
-    @apply border-0 py-2 px-6 rounded-full font-semibold transition-all duration-200 hover:scale-105;
-  }
-  
-  .heal-button-secondary {
-    background-color: var(--heal-warm-white);
-    color: var(--heal-dark-teal);
-    @apply py-2 px-6 shadow-sm hover:shadow-md transition-all duration-200;
-  }
-  
-  /* Input Components */
   .heal-input {
-    @apply w-full px-4 py-2 rounded-full border transition-all duration-200 focus:ring-2 focus:outline-none;
-    background-color: transparent;
-    border-color: var(--heal-off-white);
-    color: var(--heal-off-white);
+    @apply w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white/80 backdrop-blur-sm text-sm sm:text-base;
   }
   
-  .heal-input::placeholder {
-    color: var(--heal-off-white);
-  }
-  
-  .heal-input:focus {
-    ring-color: var(--heal-off-white);
-  }
-  
-  .heal-input-light {
-    @apply w-full px-4 py-2 rounded-lg border border-gray-200 bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200;
-  }
-  
-  /* Text Styles */
-  .heal-text-primary {
-    color: var(--heal-dark-teal);
-  }
-  
-  .heal-text-secondary {
-    color: var(--heal-sage);
-  }
-  
-  .heal-text-accent {
-    color: var(--heal-accent-blue);
-  }
-  
-  .heal-text-light {
-    color: var(--heal-off-white);
-  }
-  
-  .heal-text-light-teal {
-    color: var(--heal-light-teal);
-  }
-  
-  /* Chat Components */
   .heal-chat-bubble {
     @apply max-w-[280px] sm:max-w-xs lg:max-w-md xl:max-w-lg px-3 py-2 sm:px-4 sm:py-2 rounded-2xl shadow-sm break-words text-sm sm:text-base;
     word-wrap: break-word;
@@ -238,28 +156,8 @@
     hyphens: auto;
   }
   
-  .heal-chat-user {
-    background-color: var(--heal-dark-teal);
-    color: var(--heal-cream);
-  }
-  
-  .heal-chat-ai {
-    background-color: var(--heal-sage);
-    color: var(--heal-cream);
-  }
-  
-  /* Emergency Components */
   .heal-emergency {
     @apply bg-red-50 border-l-4 border-red-500 p-3 sm:p-4 rounded-r-lg;
-  }
-  
-  /* Layout Components */
-  .heal-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
-  
-  .heal-section {
-    @apply py-8 sm:py-12 lg:py-16;
   }
 }
 

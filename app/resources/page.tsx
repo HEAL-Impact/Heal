@@ -435,7 +435,7 @@ export default function ResourcesPage() {
           <div className="max-w-7xl mx-auto px-4 py-4">
             <div className="flex items-center space-x-4">
               <Link href="/dashboard" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <ArrowLeft className="h-5 w-5 heal-text-secondary" />
+                <ArrowLeft className="h-5 w-5 text-gray-600" />
               </Link>
               <div className="flex items-center space-x-2">
                 <BookOpen className="h-6 w-6 heal-text-accent" />
@@ -465,14 +465,14 @@ export default function ResourcesPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <Link href="/dashboard" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <ArrowLeft className="h-5 w-5 heal-text-secondary" />
+                <ArrowLeft className="h-5 w-5 text-gray-600" />
               </Link>
               <div className="flex items-center space-x-2">
                 <BookOpen className="h-6 w-6 heal-text-accent" />
                 <h1 className="text-xl font-bold heal-text-primary font-acme">{tr("Resource Library", "Maktaba ya Rasilimali")}</h1>
               </div>
             </div>
-            <div className="text-sm heal-text-secondary">
+            <div className="text-sm text-gray-600">
               {filteredResources.length} resources available
             </div>
           </div>
@@ -506,13 +506,13 @@ export default function ResourcesPage() {
                 placeholder={tr("Search resources...", "Tafuta rasilimali...")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="heal-input-light pl-10"
+                className="heal-input pl-10"
               />
             </div>
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
-              className="heal-input-light w-full sm:w-auto"
+              className="heal-input w-full sm:w-auto"
             >
               {typeOptions.map(option => (
                 <option key={option.value} value={option.value}>
@@ -584,7 +584,7 @@ export default function ResourcesPage() {
                     <div className="flex space-x-2">
                       <button 
                         onClick={() => handleStartResource(resource)}
-                        className="flex-1 heal-button-primary flex items-center justify-center space-x-2"
+                        className="flex-1 heal-button flex items-center justify-center space-x-2"
                       >
                         <Play className="h-4 w-4" />
                         <span>{resource.type === 'contact' ? tr("View Contact", "Ona Mawasiliano") : tr("Start", "Anza")}</span>
@@ -672,7 +672,7 @@ export default function ResourcesPage() {
                         
                         <p className="text-gray-700 mb-4 font-medium">{tr(resource.description, RESOURCES_SW[resource.id]?.description)}</p>
                         
-                        <div className="flex items-center space-x-6 text-sm heal-text-secondary mb-4">
+                        <div className="flex items-center space-x-6 text-sm text-gray-500 mb-4">
                           <div className="flex items-center space-x-1">
                             <Clock className="h-4 w-4" />
                             <span>{tr(`${resource.duration_minutes} min`, `dakika ${resource.duration_minutes}`)}</span>
@@ -690,7 +690,7 @@ export default function ResourcesPage() {
                           <div className="flex space-x-3">
                             <button 
                               onClick={() => handleStartResource(resource)}
-                              className="heal-button-primary flex items-center space-x-2"
+                              className="heal-button flex items-center space-x-2"
                             >
                               <Play className="h-4 w-4" />
                               <span>{resource.type === 'contact' ? tr("View Contact", "Ona Mawasiliano") : tr("Start", "Anza")}</span>

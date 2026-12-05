@@ -63,7 +63,7 @@ const ChoiceModal = ({ onSelect }: { onSelect: (choice: 'chat' | 'video') => voi
       <div className="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
         <button
           onClick={() => onSelect('chat')}
-          className="heal-button-primary w-full"
+          className="heal-button w-full"
         >
           {tr("Text Chat / Maandishi", "Maandishi / Text Chat")}
         </button>

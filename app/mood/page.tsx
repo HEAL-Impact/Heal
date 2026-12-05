@@ -302,8 +302,8 @@ export default function MoodTrackerPage() {
                   <p className="text-sm text-white mb-1">{tr("Current Streak", "Mfululizo wa Sasa")}</p>
                   <p className="text-2xl font-bold text-[#2C4A4E]">{tr(`${moodStats.streak} days`, `siku ${moodStats.streak}`)}</p>
                 </div>
-                <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{backgroundColor: 'var(--heal-light-blue)'}}>
-                  <Calendar className="h-6 w-6 heal-text-accent" />
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <Calendar className="h-6 w-6 text-blue-600" />
                 </div>
               </div>
             </div>
@@ -328,8 +328,8 @@ export default function MoodTrackerPage() {
                   <p className="text-sm text-white mb-1">{tr("Total Entries", "Jumla ya Rekodi")}</p>
                   <p className="text-2xl font-bold text-[#2C4A4E]">{moodStats.totalEntries}</p>
                 </div>
-                <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{backgroundColor: 'var(--heal-beige)'}}>
-                  <BarChart3 className="h-6 w-6" style={{color: 'var(--heal-light-teal)'}} />
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                  <BarChart3 className="h-6 w-6 text-green-600" />
                 </div>
               </div>
             </div>
@@ -459,7 +459,7 @@ export default function MoodTrackerPage() {
                 <p className="text-white mb-6">{tr("Start tracking your mood to see your history here.", "Anza kufuatilia hisia zako ili kuona historia yako hapa.")}</p>
                 <button
                   onClick={() => setView('log')}
-                  className="heal-button-primary"
+                  className="heal-button"
                 >
                   {tr("Log Your First Mood", "Rekodi Hisia Yako ya Kwanza")}
                 </button>

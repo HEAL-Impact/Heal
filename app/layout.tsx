@@ -1,23 +1,15 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter, Acme } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import DailyClientProvider from '@/components/DailyClientProvider';
 import { FloatingBoltLogo } from '@/components/FloatingBoltLogo';
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration';
 import QuickExit from '@/components/safety/QuickExit';
 
-const inter = Inter({
+const inter = Inter({ 
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-inter',
-});
-
-const acme = Acme({
-  subsets: ['latin'],
-  weight: '400',
-  display: 'swap',
-  variable: '--font-acme',
 });
 
 export const metadata: Metadata = {
@@ -47,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${acme.variable} scroll-smooth`}>
+    <html lang="en" className="scroll-smooth">
       <head>
         <meta name="application-name" content="Heal" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
