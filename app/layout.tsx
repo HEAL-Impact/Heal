@@ -1,7 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import DailyClientProvider from '@/components/DailyClientProvider';
 import { FloatingBoltLogo } from '@/components/FloatingBoltLogo';
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration';
 import QuickExit from '@/components/safety/QuickExit';
@@ -52,14 +51,12 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="font-sans antialiased bg-[#ECE5DA]">
-        <DailyClientProvider>
-          <div id="root">
-            <ServiceWorkerRegistration />
-            {children}
-            <QuickExit />
-            {/* <FloatingBoltLogo /> */}
-          </div>
-        </DailyClientProvider>
+        <div id="root">
+          <ServiceWorkerRegistration />
+          {children}
+          <QuickExit />
+          {/* <FloatingBoltLogo /> */}
+        </div>
       </body>
     </html>
   );
