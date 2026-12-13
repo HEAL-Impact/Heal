@@ -25,6 +25,7 @@ import { useLang } from '@/lib/i18n';
 export default function HomePage() {
   const { tr } = useLang();
   const [isLoaded, setIsLoaded] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     setIsLoaded(true);

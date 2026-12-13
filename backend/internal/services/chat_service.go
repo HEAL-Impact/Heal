@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"log"
 	"os"
 	"time"
 
@@ -22,16 +21,14 @@ func NewChatService(db *sql.DB) *ChatService {
 	return &ChatService{db: db}
 }
 
-func (s *ChatService) GetAIResponse(message string) (string, error) {
+func (s *ChatService) GetAIResponse(ctx context.Context, message string, previous []string) (string, error) {
 	apiKey := os.Getenv("NEXT_PUBLIC_GEMINI_API_KEY")
 	if apiKey == "" {
 		return "Gemini API key not configured", nil
 	}
 
-	ctx := context.Background()
 	client, err := genai.NewClient(ctx, option.WithAPIKey(apiKey))
 	if err != nil {
-		log.Fatal(err)
 		return "", err
 	}
 	defer client.Close()
@@ -39,7 +36,12 @@ func (s *ChatService) GetAIResponse(message string) (string, error) {
 	model := client.GenerativeModel("gemini-2.5-flash")
 	// Add context for the AI
 	contexto := "Your name is Nia,You are a compassionate AI mental health companion. Provide supportive, empathetic responses while maintaining professional boundaries. If the user expresses thoughts of self-harm, gently guide them to seek professional help."
-	resp, err := model.GenerateContent(ctx, genai.Text(contexto), genai.Text(message))
+	parts := []genai.Part{genai.Text(contexto)}
+	for _, prev := range previous {
+		parts = append(parts, genai.Text(prev))
+	}
+	parts = append(parts, genai.Text(message))
+	resp, err := model.GenerateContent(ctx, parts...)
 	if err != nil {
 		return "", err
 	}
