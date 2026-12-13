@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/google/generative-ai-go/genai"
@@ -21,7 +22,11 @@ func NewChatService(db *sql.DB) *ChatService {
 	return &ChatService{db: db}
 }
 
-func (s *ChatService) GetAIResponse(ctx context.Context, message string, previous []string) (string, error) {
+const niaInstruction = "Your name is Nia,You are a compassionate AI mental health companion. Provide supportive, empathetic responses while maintaining professional boundaries. If the user expresses thoughts of self-harm, gently guide them to seek professional help."
+
+// GetAIResponse asks Gemini for Nia's reply to message. previous holds the
+// earlier turns of the conversation, oldest first, not including message.
+func (s *ChatService) GetAIResponse(ctx context.Context, message string, previous []models.ChatMessage) (string, error) {
 	apiKey := os.Getenv("NEXT_PUBLIC_GEMINI_API_KEY")
 	if apiKey == "" {
 		return "Gemini API key not configured", nil
@@ -34,30 +39,85 @@ func (s *ChatService) GetAIResponse(ctx context.Context, message string, previou
 	defer client.Close()
 
 	model := client.GenerativeModel("gemini-2.5-flash")
-	// Add context for the AI
-	contexto := "Your name is Nia,You are a compassionate AI mental health companion. Provide supportive, empathetic responses while maintaining professional boundaries. If the user expresses thoughts of self-harm, gently guide them to seek professional help."
-	parts := []genai.Part{genai.Text(contexto)}
-	for _, prev := range previous {
-		parts = append(parts, genai.Text(prev))
-	}
-	parts = append(parts, genai.Text(message))
-	resp, err := model.GenerateContent(ctx, parts...)
+	model.SystemInstruction = genai.NewUserContent(genai.Text(niaInstruction))
+
+	chat := model.StartChat()
+	chat.History = chatHistory(previous)
+	resp, err := chat.SendMessage(ctx, genai.Text(message))
 	if err != nil {
 		return "", err
 	}
 
-	var responseText string
+	var responseText strings.Builder
 	for _, cand := range resp.Candidates {
 		if cand.Content != nil {
 			for _, part := range cand.Content.Parts {
 				if txt, ok := part.(genai.Text); ok {
-					responseText += string(txt)
+					responseText.WriteString(string(txt))
 				}
 			}
 		}
 	}
 
-	return responseText, nil
+	return responseText.String(), nil
+}
+
+// chatHistory turns saved messages into Gemini turns: the user's messages as
+// "user", Nia's replies as "model". Gemini expects the history to open with a
+// user turn, so model turns before the first user message are dropped.
+func chatHistory(messages []models.ChatMessage) []*genai.Content {
+	var history []*genai.Content
+	for _, msg := range messages {
+		if strings.TrimSpace(msg.Content) == "" {
+			continue
+		}
+		role := "user"
+		if msg.SenderType == "ai" {
+			role = "model"
+		}
+		if len(history) == 0 && role == "model" {
+			continue
+		}
+		history = append(history, &genai.Content{Role: role, Parts: []genai.Part{genai.Text(msg.Content)}})
+	}
+	return history
+}
+
+// GetRecentMessages returns the latest limit messages of a session, oldest
+// first, for giving Nia the context of the conversation so far.
+func (s *ChatService) GetRecentMessages(sessionID string, limit int) ([]models.ChatMessage, error) {
+	rows, err := s.db.Query(`
+		SELECT id, session_id, user_id, content, sender_type, message_type,
+		       COALESCE(metadata, '{}'), created_at
+		FROM chat_messages
+		WHERE session_id = $1
+		ORDER BY created_at DESC
+		LIMIT $2
+	`, sessionID, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var messages []models.ChatMessage
+	for rows.Next() {
+		var message models.ChatMessage
+		if err := rows.Scan(&message.ID, &message.SessionID, &message.UserID,
+			&message.Content, &message.SenderType, &message.MessageType,
+			&message.Metadata, &message.CreatedAt); err != nil {
+			return nil, err
+		}
+		messages = append(messages, message)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	// Newest first from the query; reverse to oldest first.
+	for i, j := 0, len(messages)-1; i < j; i, j = i+1, j-1 {
+		messages[i], messages[j] = messages[j], messages[i]
+	}
+	return messages, nil
 }
 
 func (s *ChatService) GetOrCreateSession(userID, sessionID string) (*models.ChatSession, error) {

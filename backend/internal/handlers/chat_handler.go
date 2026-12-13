@@ -52,24 +52,19 @@ func (h *ChatHandler) SendMessage(c *gin.Context) {
 		return
 	}
 
-	// Save user message
-	userMessage, err := h.chatService.SaveMessage(session.ID, userID, req.Content, "user", req.MessageType)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-		return
-	}
-
-	// Fetch previous messages for context
-	// We fetch with a limit of 10, you can adjust this
-	previousMessages, err := h.chatService.GetChatHistory(userID, session.ID, 10, 0)
+	// The latest earlier messages give Nia the context of the conversation.
+	// Fetched before saving the new message so it isn't sent twice.
+	history, err := h.chatService.GetRecentMessages(session.ID, 10)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch chat history: " + err.Error()})
 		return
 	}
 
-	var history []string
-	for _, msg := range previousMessages {
-		history = append(history, msg.Content)
+	// Save user message
+	userMessage, err := h.chatService.SaveMessage(session.ID, userID, req.Content, "user", req.MessageType)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
 	}
 
 	// Get AI response
