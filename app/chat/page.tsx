@@ -28,6 +28,7 @@ import { useAtom } from 'jotai';
 import { screenAtom } from '@/store/screens';
 import { Instructions } from '@/screens/Instructions';
 import { Conversation } from '@/screens/Conversation';
+import DailyClientProvider from '@/components/DailyClientProvider';
 import { geminiService, elevenLabsService } from '@/lib/ai-services';
 import { apiClient } from '@/lib/api';
 import { useAuth } from '@/hooks/use-auth';
@@ -636,7 +637,7 @@ export default function ChatPage() {
         {showVideoConversation ? (
           <div className="flex-1 flex flex-col min-h-0 justify-center items-center relative">
             <div className="absolute inset-0 flex flex-col h-full items-center justify-center">
-              {renderScreen()}
+              <DailyClientProvider>{renderScreen()}</DailyClientProvider>
 
               {/* Video Controls Overlay */}
               <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex items-center space-x-4 bg-gray-800/80 backdrop-blur-sm rounded-full px-6 py-3">
